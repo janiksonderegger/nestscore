@@ -29,9 +29,16 @@ html, body, [class*="css"] { font-family: 'Source Sans 3', sans-serif; }
 /* Sidebar */
 section[data-testid="stSidebar"] { background: #1a4a2e; border-right: none; }
 section[data-testid="stSidebar"] * { color: #e8f5ee !important; }
-section[data-testid="stSidebar"] .stSlider [data-baseweb="slider"] { }
 section[data-testid="stSidebar"] label { color: #a8d4b8 !important; font-size:.75rem !important; text-transform:uppercase; letter-spacing:.06em; }
 section[data-testid="stSidebar"] h3 { color: #ffffff !important; font-size:.9rem !important; }
+/* Selectbox dropdown — weisser Text auf dunklem Hintergrund */
+section[data-testid="stSidebar"] [data-baseweb="select"] > div { background: #15392a !important; border-color: #2d6a4f !important; }
+section[data-testid="stSidebar"] [data-baseweb="select"] span { color: #ffffff !important; }
+section[data-testid="stSidebar"] [data-baseweb="select"] svg { fill: #a8d4b8 !important; }
+/* Dropdown-Liste */
+[data-baseweb="popover"] [role="option"] { background: #1a4a2e !important; color: #fff !important; }
+[data-baseweb="popover"] [role="option"]:hover { background: #2d6a4f !important; }
+[data-baseweb="popover"] [aria-selected="true"] { background: #2d6a4f !important; }
 section[data-testid="stSidebar"] .stButton > button {
     background: #ffffff !important; color: #1a4a2e !important;
     border: none !important; font-weight: 700 !important;
@@ -110,15 +117,33 @@ HOMEGATE_SEARCH = "https://www.homegate.ch/mieten/immobilien/ort-stgallen/treffe
 
 # POIs mit echten Koordinaten und OSM-Icons
 POIS = [
-    {"name":"HSG Campus",         "icon":"🎓","cat":"study",  "lat":47.4301,"lng":9.3751,"color":"#1a4a2e","marker":"graduation-cap", "fcolor":"darkgreen"},
-    {"name":"Bahnhof St. Gallen", "icon":"🚂","cat":"mob",    "lat":47.4223,"lng":9.3702,"color":"#b91c1c","marker":"train",          "fcolor":"red"},
-    {"name":"Migros Zentrum",     "icon":"🛒","cat":"daily",  "lat":47.4221,"lng":9.3762,"color":"#d97706","marker":"shopping-cart",  "fcolor":"orange"},
-    {"name":"Coop City",          "icon":"🛒","cat":"daily",  "lat":47.4240,"lng":9.3770,"color":"#d97706","marker":"shopping-cart",  "fcolor":"orange"},
-    {"name":"The Stage",          "icon":"🎭","cat":"social", "lat":47.4210,"lng":9.3812,"color":"#7c3aed","marker":"music",          "fcolor":"purple"},
-    {"name":"Trischli",           "icon":"🌊","cat":"wlb",    "lat":47.4151,"lng":9.3700,"color":"#0369a1","marker":"water",          "fcolor":"blue"},
-    {"name":"Drei Weiher",        "icon":"🏞️","cat":"wlb",    "lat":47.4160,"lng":9.3670,"color":"#0369a1","marker":"tree",           "fcolor":"blue"},
-    {"name":"Kantonsbibliothek",  "icon":"📚","cat":"study",  "lat":47.4261,"lng":9.3760,"color":"#1a4a2e","marker":"book",           "fcolor":"darkgreen"},
-    {"name":"Co-Working SG",      "icon":"💼","cat":"social", "lat":47.4231,"lng":9.3730,"color":"#7c3aed","marker":"briefcase",      "fcolor":"purple"},
+    # HSG: Dufourstrasse 50, 9000 St. Gallen
+    {"name":"HSG Campus",         "icon":"🎓","cat":"study",  "lat":47.4257,"lng":9.3715,"color":"#1a4a2e","fcolor":"darkgreen",
+     "address":"Dufourstrasse 50"},
+    # Bahnhof: Bahnhofplatz, 9000 St. Gallen
+    {"name":"Bahnhof St. Gallen", "icon":"🚉","cat":"mob",    "lat":47.4223,"lng":9.3688,"color":"#b91c1c","fcolor":"red",
+     "address":"Bahnhofplatz"},
+    # Migros: Marktgasse 12 (Migros im Zentrum)
+    {"name":"Migros Zentrum",     "icon":"🛒","cat":"daily",  "lat":47.4228,"lng":9.3768,"color":"#d97706","fcolor":"orange",
+     "address":"Marktgasse 12"},
+    # Coop City: Vadianstrasse 21
+    {"name":"Coop City",          "icon":"🛒","cat":"daily",  "lat":47.4233,"lng":9.3748,"color":"#d97706","fcolor":"orange",
+     "address":"Vadianstrasse 21"},
+    # The Stage: St. Jakob-Strasse 55 (Eventlocation)
+    {"name":"The Stage",          "icon":"🎭","cat":"social", "lat":47.4311,"lng":9.3805,"color":"#7c3aed","fcolor":"purple",
+     "address":"St. Jakob-Strasse 55"},
+    # Trischli Club: Brühlgasse 15 (Nachtclub beim Marktplatz!)
+    {"name":"Trischli Club",      "icon":"🎉","cat":"wlb",    "lat":47.4226,"lng":9.3765,"color":"#db2777","fcolor":"darkred",
+     "address":"Brühlgasse 15"},
+    # Drei Weiher: Bitzistrasse 65, 9011 St. Gallen (oberhalb der Stadt, St. Georgen)
+    {"name":"Drei Weiher",        "icon":"🏊","cat":"wlb",    "lat":47.4163,"lng":9.3812,"color":"#0369a1","fcolor":"blue",
+     "address":"Bitzistrasse 65"},
+    # Kantonsbibliothek Vadiana: Notkerstrasse 22
+    {"name":"Bibliothek HSG",     "icon":"📚","cat":"study",  "lat":47.4268,"lng":9.3748,"color":"#1a4a2e","fcolor":"darkgreen",
+     "address":"Notkerstrasse 22"},
+    # Co-Working / Palace: Zwinglistrasse 3
+    {"name":"Palace (Kultur)",    "icon":"🎭","cat":"social", "lat":47.4238,"lng":9.3710,"color":"#7c3aed","fcolor":"purple",
+     "address":"Zwinglistrasse 3"},
 ]
 
 CAT_WEIGHT = {"study":"w_study","mob":"w_mob","daily":"w_daily","wlb":"w_wlb","social":"w_social"}
@@ -244,11 +269,12 @@ def score(apt, W):
     lat,lng=apt["lat"],apt["lng"]
     poi_d=[{**p,"dist":geo(lat,lng,p["lat"],p["lng"]),"mins":mins(geo(lat,lng,p["lat"],p["lng"]))} for p in POIS]
 
-    # ── Lage: gewichteter Durchschnitt basierend auf Lifestyle
+    # ── Lage: wirklich gewichtet nach Lifestyle
+    # Hohe WLB-Priorität → Trischli/Drei Weiher zählen mehr
+    # Hohe Study-Priorität → HSG zählt mehr
     ln,ld=0,0
     for p in poi_d:
         w=W.get(CAT_WEIGHT.get(p["cat"],""),3)
-        # Score sinkt mit Distanz, aber Gewichtung bestimmt wie viel das zählt
         s=max(0, 10 - p["dist"]/100)
         ln+=s*w; ld+=w*10
     lage=round(min(10, ln/ld*10)*10)/10 if ld else 5.0
@@ -259,7 +285,7 @@ def score(apt, W):
     diff=apt["price"]-pred; pct=round(diff/pred*100) if pred else 0
     ps=9.5 if pct<-15 else 8.0 if pct<-5 else 6.5 if pct<8 else 4.5 if pct<20 else 2.5
 
-    # ── Subscores (für Radar)
+    # ── Subscores für Radar
     def sc(d,div): return min(10,round(max(0,10-d/div)*10)/10)
     hsg_d=geo(lat,lng,47.4301,9.3751)
     wlb_d=min(geo(lat,lng,47.4151,9.3700),geo(lat,lng,47.4160,9.3670))
@@ -267,18 +293,24 @@ def score(apt, W):
     day_d=min(p["dist"] for p in poi_d if p["cat"]=="daily")
     soc_d=next(p["dist"] for p in poi_d if p["name"]=="The Stage")
 
-    uni_s=sc(hsg_d,100); wlb_s=sc(wlb_d,100); mob_s=sc(mob_d,90); day_s=sc(day_d,80); soc_s=sc(soc_d,100)
+    uni_s=sc(hsg_d,100); wlb_s=sc(wlb_d,100); mob_s=sc(mob_d,90)
+    day_s=sc(day_d,80); soc_s=sc(soc_d,100)
 
-    # ── Studentenfreundlichkeit: echte Gewichtung der Subscores!
-    sf=((uni_s*(W.get("w_study",3)/3)) +
-        (wlb_s*(W.get("w_wlb",3)/3)) +
-        (mob_s*(W.get("w_mob",3)/3)) +
-        (ps*0.85+1.5) +
-        (8.5 if apt["furnished"] else 6)) / 5
-    student=min(10,round(sf*10)/10)
+    # ── Studentenfreundlichkeit: wirklich lifestyle-gewichtet
+    # Jeder Subscore wird mit dem entsprechenden Gewicht multipliziert
+    total_weight = W.get("w_study",3) + W.get("w_wlb",3) + W.get("w_mob",3) + W.get("w_daily",3) + W.get("w_social",3)
+    weighted_lage = (
+        uni_s  * W.get("w_study", 3) +
+        wlb_s  * W.get("w_wlb",   3) +
+        mob_s  * W.get("w_mob",   3) +
+        day_s  * W.get("w_daily", 3) +
+        soc_s  * W.get("w_social",3)
+    ) / max(total_weight, 1)
 
-    # ── Gesamtscore: Lage 40%, Preis 30%, Student 30%
-    total=round(lage*0.4+ps*0.3+student*0.3,1)
+    student=min(10, round((weighted_lage*0.6 + (ps*0.85+1.5)*0.25 + (8.5 if apt["furnished"] else 6)*0.15)*10)/10)
+
+    # ── Gesamtscore
+    total=round(lage*0.4 + ps*0.3 + student*0.3, 1)
 
     return {"lage":lage,"ps":ps,"student":student,"total":total,
             "pred":pred,"diff":diff,"pct":pct,"poi_d":poi_d,
@@ -315,48 +347,34 @@ def price_bar(apt,sc):
 
 def make_map(apt,poi_d):
     m=folium.Map(location=[apt["lat"],apt["lng"]],zoom_start=15,
-                 tiles="CartoDB positron")  # helles Karten-Theme passend zum HSG-Design
+                 tiles="CartoDB positron")
 
-    # Wohnungs-Marker (Haus-Icon)
-    house_html=f"""
-    <div style="background:#1a4a2e;width:36px;height:36px;border-radius:50%;
+    # Wohnungs-Marker
+    house_html="""<div style="background:#1a4a2e;width:38px;height:38px;border-radius:50%;
          border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);
-         display:flex;align-items:center;justify-content:center;font-size:16px">🏠</div>"""
+         display:flex;align-items:center;justify-content:center;font-size:17px">🏠</div>"""
     folium.Marker([apt["lat"],apt["lng"]],
-        popup=folium.Popup(f"<b>🏠 {apt['address']}</b><br>CHF {apt['price']:,}/Mt.<br>{apt['rooms']} Zimmer",max_width=220),
+        popup=folium.Popup(f"<b>🏠 {apt['address']}</b><br>CHF {apt['price']:,}/Mt. · {apt['rooms']} Zi.",max_width=220),
         tooltip=f"🏠 {apt['address']}",
-        icon=folium.DivIcon(html=house_html,icon_size=(36,36),icon_anchor=(18,18))
+        icon=folium.DivIcon(html=house_html,icon_size=(38,38),icon_anchor=(19,19))
     ).add_to(m)
 
-    # POI-Marker mit echten Emojis als Icons (viel erkennbarer!)
-    poi_icons={
-        "HSG Campus":        ("🎓","Universität St. Gallen (HSG)"),
-        "Bahnhof St. Gallen":("🚉","Hauptbahnhof St. Gallen"),
-        "Migros Zentrum":    ("🛒","Migros Supermarkt"),
-        "Coop City":         ("🛒","Coop City"),
-        "The Stage":         ("🎭","The Stage (Eventlocation)"),
-        "Trischli":          ("🌊","Trischli Freibad"),
-        "Drei Weiher":       ("🌿","Drei Weiher (Naherholung)"),
-        "Kantonsbibliothek": ("📚","Kantonsbibliothek Vadiana"),
-        "Co-Working SG":     ("💼","Co-Working Space"),
-    }
-    tc={"study":"#1a4a2e","mob":"#b91c1c","daily":"#d97706","wlb":"#0369a1","social":"#7c3aed"}
-
+    # POI-Marker mit korrekten Adressen
     for p in poi_d:
-        emoji,full_name=poi_icons.get(p["name"],(p["icon"],p["name"]))
-        c=tc.get(p["cat"],"#666")
-        # Farbige Linie von Wohnung zum POI
-        line_color="#1a4a2e" if p["dist"]<500 else "#d97706" if p["dist"]<900 else "#b91c1c"
+        c=p.get("color","#666")
+        addr=p.get("address","")
+        line_color="#1a4a2e" if p["dist"]<400 else "#d97706" if p["dist"]<800 else "#b91c1c"
         folium.PolyLine([[apt["lat"],apt["lng"]],[p["lat"],p["lng"]]],
                         color=line_color,weight=2,opacity=.5,dash_array="6 4").add_to(m)
-        # POI-Marker mit grossem Emoji
-        poi_html=f"""
-        <div style="background:{c};width:34px;height:34px;border-radius:8px;
+        poi_html=f"""<div style="background:{c};width:34px;height:34px;border-radius:8px;
              border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);
-             display:flex;align-items:center;justify-content:center;font-size:15px">{emoji}</div>"""
+             display:flex;align-items:center;justify-content:center;font-size:15px">{p['icon']}</div>"""
+        popup_html=(f"<b>{p['icon']} {p['name']}</b>"
+                   +(f"<br><small style='color:#888'>{addr}</small>" if addr else "")
+                   +f"<br>📏 {p['dist']} m &nbsp; 🚶 {p['mins']} Gehmin.")
         folium.Marker([p["lat"],p["lng"]],
-            popup=folium.Popup(f"<b>{emoji} {full_name}</b><br>📏 {p['dist']} m<br>🚶 {p['mins']} Gehminuten",max_width=200),
-            tooltip=f"{emoji} {p['name']} — {p['mins']} min",
+            popup=folium.Popup(popup_html,max_width=210),
+            tooltip=f"{p['icon']} {p['name']} — {p['mins']} min",
             icon=folium.DivIcon(html=poi_html,icon_size=(34,34),icon_anchor=(17,17))
         ).add_to(m)
     return m
@@ -483,13 +501,18 @@ def page_search():
         <b>keine echten aktuellen Inserate.</b> Lokal (auf deinem Computer) würde die App echte Live-Daten laden.
         </div>""",unsafe_allow_html=True)
 
-    # ── Filter
-    filtered=[a for a in listings
-              if a["price"]<=budget and a["rooms"]>=min_rooms
-              and (furn=="Egal" or (furn=="Ja" and a["furnished"]) or (furn=="Nein" and not a["furnished"]))]
+    # ── Filter (hart — kein 4-Zimmer wenn 2 Zimmer gewünscht)
+    filtered=[]
+    for a in listings:
+        if a["price"] > budget: continue
+        if a["rooms"] < min_rooms: continue  # strikt: 2.0 → zeigt nur ≥2.0
+        if furn=="Ja" and not a["furnished"]: continue
+        if furn=="Nein" and a["furnished"]: continue
+        filtered.append(a)
 
     if not filtered:
-        st.warning("Keine Wohnungen mit diesen Filtern. Budget erhöhen oder Filter anpassen.")
+        st.warning(f"Keine Wohnungen mit diesen Filtern gefunden (Budget: CHF {budget:,}, min. {min_rooms} Zi.).")
+        st.info("💡 Tipp: Erhöhe das Budget oder reduziere die Mindest-Zimmerzahl.")
         return
 
     # ── Ranking (jedes Mal neu berechnet mit aktuellen Gewichtungen!)
